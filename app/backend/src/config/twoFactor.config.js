@@ -1,3 +1,5 @@
+const crypto = require('crypto');
+
 // Clave de desarrollo: obviamente falsa, de formato válido y nunca apta para producción.
 const CLAVE_DESARROLLO = '00112233445566778899aabbccddeeff00112233445566778899aabbccddeeff';
 const FORMATO_CLAVE = /^[0-9a-fA-F]{64}$/;
@@ -29,9 +31,13 @@ function resolverObligatorio(valor, nodeEnv) {
   return pedido === 'true';
 }
 
-function resolverClave(valor, nodeEnv) {
+function resolverClave(valor, nodeEnv, respaldo) {
   const bruto = texto(valor);
   if (!bruto) {
+    // Con 2FA opcional, la clave se deriva de JWT_SECRET para no exigir otra variable.
+    if (nodeEnv === 'production' && respaldo) {
+      return { clave: crypto.createHash('sha256').update(`2fa:${respaldo}`).digest(), claveDesarrollo: false };
+    }
     if (nodeEnv === 'production') {
       throw new Error('La variable de entorno TWO_FACTOR_ENCRYPTION_KEY es obligatoria en entorno de producción.');
     }
@@ -46,7 +52,11 @@ function resolverClave(valor, nodeEnv) {
 
 // Función pura: no lee process.env ni escribe en consola.
 function leerConfigDosFactores(entorno = {}, nodeEnv = 'development') {
-  const { clave, claveDesarrollo } = resolverClave(entorno.TWO_FACTOR_ENCRYPTION_KEY, nodeEnv);
+  const { clave, claveDesarrollo } = resolverClave(
+    entorno.TWO_FACTOR_ENCRYPTION_KEY,
+    nodeEnv,
+    resolverObligatorio(entorno.TWO_FACTOR_ENFORCED, nodeEnv) ? '' : texto(entorno.JWT_SECRET),
+  );
   return {
     ...CONSTANTES,
     enforced: resolverObligatorio(entorno.TWO_FACTOR_ENFORCED, nodeEnv),

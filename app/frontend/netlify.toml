@@ -1,0 +1,15 @@
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+# El frontend llama a /api en su mismo origen; Netlify lo reenvía al backend en Render.
+[[redirects]]
+  from = "/api/*"
+  to = "https://libreria-oskar.onrender.com/api/:splat"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200

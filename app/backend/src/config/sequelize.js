@@ -17,8 +17,14 @@ const sequelizeOptions = {
   },
 };
 
+// Los Postgres administrados (p. ej. Neon) exigen TLS y lo indican con sslmode=require en la URL.
+const exigeSsl = /[?&]sslmode=(require|verify-full)/.test(env.db.connectionString || '');
+
 const sequelize = env.db.connectionString
-  ? new Sequelize(env.db.connectionString, sequelizeOptions)
+  ? new Sequelize(env.db.connectionString, {
+    ...sequelizeOptions,
+    ...(exigeSsl ? { dialectOptions: { ssl: { require: true, rejectUnauthorized: true } } } : {}),
+  })
   : new Sequelize(
       env.db.database,
       env.db.user,
