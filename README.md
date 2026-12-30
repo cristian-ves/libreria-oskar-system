@@ -13,6 +13,60 @@ Inventory system and public book catalog for a bookstore in Quetzaltenango, Guat
 - **Roles:** administrators manage prices, users and branches; employees handle stock and sales.
 - **Security:** JWT sessions, rate-limited login and optional two-step verification.
 
+## Screenshots
+
+The live demo only opens the public catalog. These show the private staff area, running locally with made-up data.
+
+### Public catalog
+
+**Book catalog with search, categories, stock and price**
+
+![Book catalog with search, categories, stock and price](docs/screenshots/public-catalog.jpg)
+
+### Employee
+
+**Menu limited to registering, inventory and sales**
+
+![Menu limited to registering, inventory and sales](docs/screenshots/employee-menu.jpg)
+
+**ISBN lookup and stock intake**
+
+![ISBN lookup and stock intake](docs/screenshots/employee-register.jpg)
+
+**In-store sale with several books and payment method**
+
+![In-store sale with several books and payment method](docs/screenshots/employee-new-sale.jpg)
+
+### Administrator
+
+**Same menu plus the administration section**
+
+![Same menu plus the administration section](docs/screenshots/admin-menu.jpg)
+
+**Inventory with low-stock alerts, exits, adjustments and movement history**
+
+![Inventory with low-stock alerts, exits, adjustments and movement history](docs/screenshots/admin-inventory.jpg)
+
+**Sales history with seller, method and status**
+
+![Sales history with seller, method and status](docs/screenshots/admin-sales.jpg)
+
+**Daily cash summary with Excel and PDF export**
+
+![Daily cash summary with Excel and PDF export](docs/screenshots/admin-reports.jpg)
+
+**Edit and deactivate books**
+
+![Edit and deactivate books](docs/screenshots/admin-books.jpg)
+
+**User accounts and roles**
+
+![User accounts and roles](docs/screenshots/admin-users.jpg)
+
+**Branches and warehouses**
+
+![Branches and warehouses](docs/screenshots/admin-branches.jpg)
+
 ## Built with
 
 - **Frontend:** React 18, Vite, Tailwind CSS (`app/frontend`)
