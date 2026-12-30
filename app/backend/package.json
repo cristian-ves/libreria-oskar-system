@@ -10,7 +10,7 @@
     "migrate": "node src/database/migrate.js",
     "bootstrap": "node src/database/bootstrap.js",
     "seed:demo": "node src/database/seedDemo.js",
-    "deploy:start": "npm run bootstrap && npm run migrate && npm run seed && npm run seed:demo && npm start",
+    "deploy:start": "npm run bootstrap && npm run migrate && (npm run seed || echo '[AVISO] No se creó el Administrador; revise SEED_ADMIN_EMAIL y SEED_ADMIN_PASSWORD.') && npm run seed:demo && npm start",
     "correo:probar": "node src/scripts/probar-correo.js",
     "correo:vista-previa": "node src/scripts/vista-previa-correos.js",
     "reset-2fa": "node src/scripts/reset-2fa.js",

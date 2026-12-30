@@ -32,7 +32,21 @@ async function seedDemo() {
       const [fila] = await correr(`SELECT id FROM ${tabla} WHERE nombre = $1;`, [nombre]);
       return fila.id;
     };
-    const [bodega] = await correr("SELECT id FROM bodegas WHERE nombre = 'Bodega Principal' LIMIT 1;");
+    // El catálogo no depende de que ya exista el Administrador: aquí se aseguran la sucursal y la bodega.
+    let [bodega] = await correr("SELECT id FROM bodegas WHERE nombre = 'Bodega Principal' LIMIT 1;");
+    if (!bodega) {
+      let [sucursal] = await correr("SELECT id FROM sucursales WHERE nombre = 'Sucursal Central' LIMIT 1;");
+      if (!sucursal) {
+        [sucursal] = await correr(
+          'INSERT INTO sucursales (nombre, direccion, telefono) VALUES ($1, $2, $3) RETURNING id;',
+          ['Sucursal Central', 'Centro Comercial Paulinos Local L6, Quetzaltenango', '+502 5614 7611'],
+        );
+      }
+      [bodega] = await correr(
+        'INSERT INTO bodegas (sucursal_id, nombre, descripcion) VALUES ($1, $2, $3) RETURNING id;',
+        [sucursal.id, 'Bodega Principal', 'Bodega central de almacenamiento y recepción'],
+      );
+    }
 
     for (const [posicion, [isbn, titulo, autor, editorial, categoria, precio, resena]] of LIBROS.entries()) {
       const [existente] = await correr('SELECT id FROM libros WHERE isbn = $1;', [isbn]);
