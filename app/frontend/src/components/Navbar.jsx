@@ -74,6 +74,11 @@ export default function Navbar() {
     }))
     .filter((seccion) => seccion.enlaces.length > 0);
 
+  // Con muchos enlaces (personal de la librería) la barra horizontal no cabe: se usa el menú desplegable.
+  const menuCompacto = seccionesVisibles.reduce((total, seccion) => total + seccion.enlaces.length, 0) > 5;
+  const enBarra = menuCompacto ? 'hidden' : 'hidden md:flex';
+  const soloMenu = menuCompacto ? '' : 'md:hidden';
+
   const cerrarMenu = () => setMenuAbierto(false);
 
   useEffect(() => { setMenuAbierto(false); }, [location.pathname]);
@@ -103,7 +108,7 @@ export default function Navbar() {
             </div>
           </div>
 
-          <nav aria-label="Navegación principal" className="hidden 2xl:flex items-center gap-1">
+          <nav aria-label="Navegación principal" className={`${enBarra} items-center gap-1`}>
             {seccionesVisibles.map((seccion) => (
               <div key={seccion.id} className="flex items-center gap-1">
                 {seccion.label && <span className="sr-only">{seccion.label}</span>}
@@ -132,7 +137,7 @@ export default function Navbar() {
             <button
               type="button"
               ref={botonMenuRef}
-              className="2xl:hidden inline-flex items-center justify-center min-w-11 min-h-11 rounded-xl border border-gray-200 text-[#252525] hover:bg-[#f3f3f3] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#b07c19]"
+              className={`${soloMenu} inline-flex items-center justify-center min-w-11 min-h-11 rounded-xl border border-gray-200 text-[#252525] hover:bg-[#f3f3f3] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#b07c19]`}
               aria-label={menuAbierto ? 'Cerrar menú de navegación' : 'Abrir menú de navegación'}
               aria-expanded={menuAbierto}
               aria-controls="navegacion-movil"
@@ -144,7 +149,7 @@ export default function Navbar() {
         </div>
       </div>
 
-      <nav id="navegacion-movil" aria-label="Navegación móvil" className={`${menuAbierto ? 'block' : 'hidden'} 2xl:hidden border-t border-gray-200 px-4 py-3 bg-white`}>
+      <nav id="navegacion-movil" aria-label="Navegación móvil" className={`${menuAbierto ? 'block' : 'hidden'} ${soloMenu} border-t border-gray-200 px-4 py-3 bg-white`}>
           <div className="max-w-7xl mx-auto flex max-h-[calc(100dvh-5rem)] flex-col gap-1 overflow-y-auto overscroll-contain">
             {seccionesVisibles.map((seccion) => (
               <div key={seccion.id} className="flex flex-col gap-1">
